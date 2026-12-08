@@ -39,7 +39,6 @@ var app=document.getElementById("app");
 var ans={q1:"",q2:"",q3:"",q4:"",q5:"",q6:""};
 var meetingText="";
 var Q=[
- {k:"q1",t:function(){return meetingText||"הפגישה שלנו מתקרבת. המועד שנקבע מתאים?";},o:["כן, מגיע/ה","שינוי מועד הפגישה"]},
  {k:"q2",t:"מי מגיע לפגישה?",o:["אני לבד","עם בן/בת הזוג","עם שותף/ה להשקעה","עם יועץ/ת (פיננסי, רו״ח, עו״ד)"]},
  {k:"q3",t:"מה המטרה המרכזית שלך להשקעה?",o:["הגדלת הון לטווח ארוך","הכנסה שוטפת","פיזור של השקעות קיימות","חיסכון לילדים או לפרישה"]},
  {k:"q4",t:"מה הניסיון שלך בהשקעות?",o:["נדל״ן (דירה, קרקע, מסחרי)","שוק ההון וחסכונות בלבד","זו תהיה ההשקעה הראשונה שלי"]},
@@ -78,7 +77,7 @@ function show(n){
   if(n>0)h+='<button class="back" id="bk">חזרה לשאלה הקודמת</button>';
   app.innerHTML=h+'</section>';window.scrollTo(0,0);
   if(q.open){
-    document.getElementById("fin").onclick=function(){ans.q6=clean(document.getElementById("ta").value);send("done",6);done();};
+    document.getElementById("fin").onclick=function(){ans.q6=clean(document.getElementById("ta").value);send("done",Q.length);done();};
   }else{
     Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){
       b.onclick=function(){ans[q.k]=q.o[+b.getAttribute("data-i")];b.classList.add("sel");send("answer",n+1);setTimeout(function(){show(n+1);},180);};
@@ -87,8 +86,7 @@ function show(n){
   var bk=document.getElementById("bk");if(bk)bk.onclick=function(){show(n-1);};
 }
 function done(already){
-  var change=ans.q1==="שינוי מועד הפגישה";
-  app.innerHTML='<section class="scr"><img class="lg" src="'+LOGO+'" alt="CONNECTION"><div class="mid"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>'+(already?"כבר קיבלנו את התשובות שלך":"תודה, קיבלנו")+'</h1><p>'+(change?"קיבלנו את הבקשה לשינוי מועד הפגישה.":"התשובות יעזרו לנו להתאים את הפגישה בדיוק אליך. נתראה!")+'</p></div></section>';
+  app.innerHTML='<section class="scr"><img class="lg" src="'+LOGO+'" alt="CONNECTION"><div class="mid"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>'+(already?"כבר קיבלנו את התשובות שלך":"תודה, קיבלנו")+'</h1><p>'+"התשובות יעזרו לנו להתאים את הפגישה בדיוק אליך. נתראה!"+'</p></div></section>';
 }
 function msg(t,s){app.innerHTML='<section class="scr"><img class="lg" src="'+LOGO+'" alt="CONNECTION"><div class="mid"><h1>'+t+'</h1><p>'+(s||"")+'</p></div></section>';}
 if(!/^\d{15,20}$/.test(id)){msg("הקישור אינו תקין","אפשר לבקש מהנציג שלך קישור חדש.");return;}
